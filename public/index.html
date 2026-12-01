@@ -1,0 +1,222 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StockFlow - Gerenciamento de Estoque</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="logo">Stock<span>Flow</span></h2>
+
+        <nav>
+            <button class="nav-btn active" data-page="dashboard"> Dashboard</button>
+            <button class="nav-btn" data-page="estoque"> Estoque</button>
+            <button class="nav-btn" data-page="entrada"> Entrada</button>
+            <button class="nav-btn" data-page="saida"> Saída</button>
+            <button class="nav-btn" data-page="registros"> Registros</button>
+        </nav>
+
+        <div class="sidebar-footer">
+            Controle de estoque
+        </div>
+    </aside>
+
+    <main class="main">
+        <header>
+            <div>
+                <h1 id="page-title">Dashboard</h1>
+                <p>Gerencie seu estoque de forma simples.</p>
+            </div>
+        </header>
+
+        <!-- DASHBOARD -->
+        <section id="dashboard" class="page active">
+
+            <div class="cards">
+                <div class="card">
+                    <span>Total de produtos</span>
+                    <h2 id="total-produtos">0</h2>
+                </div>
+
+                <div class="card">
+                    <span>Itens em estoque</span>
+                    <h2 id="total-itens">0</h2>
+                </div>
+
+                <div class="card">
+                    <span>Estoque baixo</span>
+                    <h2 id="estoque-baixo">0</h2>
+                </div>
+
+                <div class="card">
+                    <span>Movimentações</span>
+                    <h2 id="total-movimentos">0</h2>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Produtos com estoque baixo</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Código</th>
+                                <th>Quantidade</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-baixo"></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel">
+                <h3>Movimentações recentes</h3>
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-recentes"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- ESTOQUE -->
+        <section id="estoque" class="page">
+            <div class="panel">
+                <div class="panel-header">
+                    <h3>Produtos cadastrados</h3>
+                    <button class="primary" onclick="abrirCadastro()">
+                        + Novo produto
+                    </button>
+                </div>
+
+                <input type="text" id="pesquisa"
+                       placeholder="Pesquisar produto ou código...">
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Código</th>
+                                <th>Categoria</th>
+                                <th>Quantidade</th>
+                                <th>Limite mínimo</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-estoque"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- CADASTRO -->
+        <section id="cadastro" class="page">
+            <div class="panel form-panel">
+                <h3>Cadastrar produto</h3>
+
+                <form id="form-produto">
+                    <label>Nome do produto</label>
+                    <input id="nome" required>
+
+                    <label>Código</label>
+                    <input id="codigo" required>
+
+                    <label>Categoria</label>
+                    <input id="categoria" required>
+
+                    <label>Quantidade inicial</label>
+                    <input id="quantidade" type="number" min="0" value="0" required>
+
+                    <label>Estoque mínimo</label>
+                    <input id="minimo" type="number" min="0" value="5" required>
+
+                    <button class="primary" type="submit">Cadastrar produto</button>
+                    <button class="secondary" type="button" onclick="navegar('estoque')">
+                        Cancelar
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ENTRADA -->
+        <section id="entrada" class="page">
+            <div class="panel form-panel">
+                <h3>Registrar entrada</h3>
+
+                <form id="form-entrada">
+                    <label>Produto</label>
+                    <select id="produto-entrada" required></select>
+
+                    <label>Quantidade</label>
+                    <input id="qtd-entrada" type="number" min="1" required>
+
+                    <label>Observação</label>
+                    <textarea id="obs-entrada" placeholder="Motivo da entrada..."></textarea>
+
+                    <button class="primary" type="submit">Confirmar entrada</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- SAÍDA -->
+        <section id="saida" class="page">
+            <div class="panel form-panel">
+                <h3>Registrar saída</h3>
+
+                <form id="form-saida">
+                    <label>Produto</label>
+                    <select id="produto-saida" required></select>
+
+                    <label>Quantidade</label>
+                    <input id="qtd-saida" type="number" min="1" required>
+
+                    <label>Observação</label>
+                    <textarea id="obs-saida" placeholder="Motivo da saída..."></textarea>
+
+                    <button class="danger" type="submit">Confirmar saída</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- REGISTROS -->
+        <section id="registros" class="page">
+            <div class="panel">
+                <h3>Histórico de movimentações</h3>
+
+                <div class="table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Código</th>
+                                <th>Tipo</th>
+                                <th>Quantidade</th>
+                                <th>Observação</th>
+                                <th>Data</th>
+                            </tr>
+                        </thead>
+                        <tbody id="tabela-registros"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
